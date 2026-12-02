@@ -1,0 +1,93 @@
+perception:
+  rgb_topic: /camera/camera/color/image_raw
+  depth_topic: /camera/camera/aligned_depth_to_color/image_raw
+  camera_info_topic: /camera/camera/aligned_depth_to_color/camera_info
+  optical_frame: camera_color_optical_frame
+  target_frame: base_link
+  wheelchair_frame: base_link
+  slop: 0.01
+  frame_stride: 3
+  weights: yolov8s-seg.pt
+  imgsz: 640
+  min_confidence: 0.25
+  classes:
+  - chair
+  - couch
+  - bench
+  - bed
+  - dining table
+  - tv
+  - laptop
+  - refrigerator
+  - oven
+  - microwave
+  - sink
+  - toilet
+  - potted plant
+  - vase
+  - clock
+  - book
+  - bottle
+  - cup
+  z_min: 0.3
+  z_max: 3.0
+  min_points: 350
+  percentile: 5
+  erosion_px: 3
+  ground_z: 0.0
+  association_distance: 0.4
+  relative_gate: 0.5
+  trajectory_step_m: 0.25
+  trajectory_step_deg: 10.0
+  max_poses: 1000
+  window: 60
+  min_publish_observations: 5
+  output_file: perception.json
+  objects_topic: /perception/objects
+  image_topic: /perception/annotated_image
+  save_period: 2.0
+  publish_image: false
+wheelchair:
+  pose_in_map:
+    x: 0.0
+    y: 0.0
+    yaw_deg: 0.0
+  width: 0.7
+  fov_horizontal_deg: 60.0
+refinement:
+  matching_distance: 0.8
+  class_penalty: 0.3
+  correction_threshold: 0.15
+  dimension_threshold: 0.4
+  obs_min: 10
+  min_confidence: 0.5
+  grid_resolution: 0.05
+  min_passage_width: 0.4
+  synonyms:
+    silla: chair
+    sofá: couch
+    sofa: couch
+    mesa: dining table
+    mesa de comedor: dining table
+    televisor: tv
+    televisión: tv
+    cama: bed
+    banco: bench
+    ordenador: laptop
+    portátil: laptop
+    nevera: refrigerator
+    frigorífico: refrigerator
+    horno: oven
+    microondas: microwave
+    fregadero: sink
+    lavabo: sink
+    inodoro: toilet
+    planta: potted plant
+    jarrón: vase
+    reloj: clock
+    libro: book
+    botella: bottle
+    taza: cup
+evaluation:
+  matching_distance: 0.5
+  position_error_threshold: 0.15

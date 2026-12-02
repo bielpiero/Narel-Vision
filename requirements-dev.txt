@@ -1,0 +1,4 @@
+numpy<2
+scipy
+pyyaml
+pytest

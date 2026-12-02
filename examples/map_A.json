@@ -1,0 +1,86 @@
+{
+  "global_space": {
+    "name": "House",
+    "width": 6.0,
+    "height": 4.0
+  },
+  "rooms": [
+    {
+      "name": "living_room",
+      "position_x": 0.0,
+      "position_y": 0.0,
+      "width": 4.0,
+      "height": 4.0,
+      "orientation": 0.0,
+      "objects": [
+        {
+          "object_id": "chair_01",
+          "object_class": "chair",
+          "navigable": false,
+          "position_x": 2.0,
+          "position_y": 1.0,
+          "width": 0.5,
+          "height": 0.5,
+          "shape": "rectangle",
+          "orientation": 0.0
+        },
+        {
+          "object_id": "table_01",
+          "object_class": "dining table",
+          "navigable": false,
+          "position_x": 2.5,
+          "position_y": 2.5,
+          "width": 1.2,
+          "height": 0.8,
+          "shape": "rectangle",
+          "orientation": 0.0
+        },
+        {
+          "object_id": "tv_01",
+          "object_class": "tv",
+          "navigable": false,
+          "position_x": 3.4,
+          "position_y": 2.0,
+          "width": 0.2,
+          "height": 1.0,
+          "shape": "rectangle",
+          "orientation": 0.0
+        }
+      ]
+    },
+    {
+      "name": "kitchen",
+      "position_x": 4.0,
+      "position_y": 0.0,
+      "width": 2.0,
+      "height": 4.0,
+      "orientation": 0.0,
+      "objects": [
+        {
+          "object_id": "fridge_01",
+          "object_class": "refrigerator",
+          "navigable": false,
+          "position_x": 5.5,
+          "position_y": 3.5,
+          "width": 0.7,
+          "height": 0.7,
+          "shape": "rectangle",
+          "orientation": 0.0
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "origin_room": "living_room",
+      "destination_room": "kitchen",
+      "connection_type": "door",
+      "width": 0.9,
+      "wall_position": "east",
+      "wall_offset": 1.0
+    }
+  ],
+  "pending_rooms": [],
+  "pending_connections": [],
+  "blocked_connections": []
+}
